@@ -1,12 +1,15 @@
  express = require('express')
 const app = express()
-app.get('/hellow',(req,res)=>
+const user=[]
+app.use(express.json())
+app.get('/',(req,res)=>
 {
-    res.send('hi')
+    res.status(200).json({message:'get the data'})
 })
-app.post('/',(req,res)=>
+app.post('/User',(req,res)=>
 {
-    res.send('created')
+    user .push(req.body)
+    res.status(201).json({message:'create the data'})
 })
 
 
